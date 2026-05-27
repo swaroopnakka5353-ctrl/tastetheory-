@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>TasteTheory</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+    if (localStorage.getItem("logged") !== "true") {
+        window.location.href = "login.html";
+    }
+    </script>
+</head>
+
+<body>
+<div id="loader">
+    <div class="spinner"></div>
+</div>
+<nav class="navbar">
+    <h2>TasteTheory</h2>
+
+    <input type="text" id="search" placeholder="Search food...">
+
+    <h3>Total: ₹<span id="total">0</span></h3>
+
+    <button onclick="logout()">Logout</button>
+</nav>
+
+<div class="menu"></div>
+
+<h2>Cart</h2>
+<ul id="cart"></ul>
+
+<button onclick="goToAddress()">Go to Address</button>
+<script src="script.js"></script>
+
+<script>
+function logout() {
+    localStorage.removeItem("logged");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

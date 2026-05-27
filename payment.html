@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Payment - TasteTheory</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #041631;
+            color: white;
+            padding: 20px;
+        }
+
+        .box {
+            background: white;
+            color: black;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 400px;
+        }
+
+        select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        ul {
+            color: black;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Payment</h2>
+
+<div class="box">
+
+    <h3>Order Items</h3>
+    <ul id="list"></ul>
+    <p>Total: ₹<span id="total"></span></p>
+
+    <select id="payment">
+        <option value="">Select Payment</option>
+        <option>COD</option>
+        <option>UPI</option>
+    </select>
+
+    <button onclick="placeOrder()">Place Order</button>
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cartData")) || [];
+let total = 0;
+
+let list = document.getElementById("list");
+
+cart.forEach(item => {
+    total += item.price * item.qty;
+
+    let li = document.createElement("li");
+    li.innerText = item.name + " x " + item.qty;
+    list.appendChild(li);
+});
+
+document.getElementById("total").innerText = total;
+
+function placeOrder() {
+    let payment = document.getElementById("payment").value;
+
+    if (!payment) {
+        alert("Select payment");
+        return;
+    }
+
+    let orderId = "FD" + Math.floor(Math.random() * 1000000);
+    let time = new Date().toLocaleString();
+
+    localStorage.setItem("orderId", orderId);
+    localStorage.setItem("orderTime", time);
+
+    window.location.href = "order.html";
+}
+</script>
+
+</body>
+</html>

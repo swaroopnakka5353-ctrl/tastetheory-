@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Order Confirmed</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #041631;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .box {
+            text-align: center;
+            background: white;
+            color: black;
+            padding: 30px;
+            border-radius: 10px;
+            width: 300px;
+        }
+
+        h1 {
+            color: green;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px;
+            border: none;
+            background: black;
+            color: white;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h1>Order Placed!</h1>
+
+    <p>Order ID:</p>
+    <h2 id="orderId"></h2>
+
+    <p>Order Time:</p>
+    <h3 id="orderTime"></h3>
+
+    <button onclick="goHome()">Go Back</button>
+</div>
+
+<script>
+document.getElementById("orderId").textContent = localStorage.getItem("orderId");
+document.getElementById("orderTime").textContent = localStorage.getItem("orderTime");
+
+function goHome() {
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
