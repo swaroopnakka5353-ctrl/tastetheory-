@@ -1,2 +1,2 @@
 # tastetheory-
-https://swaroo-nakka.github.io/tastetheory
+https://swaroop-nakka.github.io/tastetheory
