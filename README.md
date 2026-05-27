@@ -1,2 +1,2 @@
 # tastetheory-
-https://yourname.github.io/tastetheory
+https://swaroo-nakka.github.io/tastetheory
